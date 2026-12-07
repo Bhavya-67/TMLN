@@ -1,0 +1,31 @@
+# Java Test Commands
+
+# Compile MysqlCon.java
+javac -cp ".;lib/*" MysqlCon.java
+
+# Run MysqlCon
+java -cp ".;lib/*" MysqlCon
+
+# Compile Delete.java
+javac -cp ".;lib/*" Delete.java
+
+# Run Delete (if main method exists)
+java -cp ".;lib/*" Delete
+
+# Compile Insert.java
+javac -cp ".;lib/*" Insert.java
+
+# Run Insert (if main method exists)
+java -cp ".;lib/*" Insert
+
+# Compile Update.java
+javac -cp ".;lib/*" Update.java
+
+# Run Update (if main method exists)
+java -cp ".;lib/*" Update
+
+# Compile Main.java (randomly calls Delete/Insert/Update)
+javac -cp ".;lib/*" Main.java
+
+# Run Main (randomly executes one operation)
+java -cp ".;lib/*" Main
