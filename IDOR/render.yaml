@@ -1,0 +1,20 @@
+# Render blueprint for the backend service.
+# Create this as a "Blueprint" in Render (or connect the repo and add the env vars below manually).
+services:
+  - type: web
+    name: backend
+    env: java
+    region: oregon          # change to your preferred region
+    buildCommand: "./mvnw -B clean package -DskipTests"
+    startCommand: "java -jar target/backend-0.0.1-SNAPSHOT.jar"
+    # Render sets PORT automatically; the app reads it via ${PORT:8080} in application.properties
+    envVars:
+      - key: DB_URL
+        sync: false         # set the real value in the Render dashboard
+        description: "Full JDBC URL, e.g. jdbc:mysql://<host>:3306/<database>"
+      - key: DB_USERNAME
+        sync: false
+        description: "Database username"
+      - key: DB_PASSWORD
+        sync: false
+        description: "Database password"
