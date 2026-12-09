@@ -20,11 +20,17 @@ FROM eclipse-temurin:21-jre
 # Set working directory
 WORKDIR /app
 
+# Run as a non-root user (best practice)
+RUN groupadd -r appuser && useradd -r -g appuser appuser
+
 # Copy the jar file from build stage
 COPY --from=build /app/target/*.jar app.jar
 
-# Expose port 8080
+# Render injects the PORT environment variable; fall back to 8080 locally
+ENV PORT=8080
 EXPOSE 8080
+
+USER appuser
 
 # Run the application
 ENTRYPOINT ["java", "-jar", "app.jar"]
